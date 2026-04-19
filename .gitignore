@@ -6,7 +6,7 @@
 
 # Ignore bundler config.
 /.bundle
-/frontend/node_modules
+/excalidraw-frontend/node_modules
 /node_modules
 
 # Ignore all environment files.

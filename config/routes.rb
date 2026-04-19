@@ -1,7 +1,8 @@
 Rails.application.routes.draw do
     require 'sidekiq/web'
     
-  devise_for :users, path: '', path_names: {
+  # Default scope is `/users/...`. Avoid `path: ''` — it breaks POST `/signup` (registration create stays POST `/users`).
+  devise_for :users, path_names: {
     sign_in: 'login',
     sign_out: 'logout',
     sign_up: 'signup'
@@ -24,12 +25,15 @@ Rails.application.routes.draw do
   # root "posts#index"
 
 
-  namespace :api, defaults: {format: :json} do
-    post 'login', to: 'session#create'
-    delete 'logout', to: 'session#destroy'
+  # namespace :api, defaults: {format: :json} do
+  #   post 'login', to: 'session#create'
+  #   delete 'logout', to: 'session#destroy'
+  #   resources :users, only: [:index, :show]
+  # end
+  
+  namespace :api, defaults: { format: :json } do
     resources :users, only: [:index, :show]
   end
-  
 
   mount Sidekiq::Web => '/sidekiq'
 

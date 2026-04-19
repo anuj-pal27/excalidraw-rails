@@ -275,11 +275,11 @@ Devise.setup do |config|
   config.jwt do |jwt|
     jwt.secret = Rails.application.credentials.secret_key_base
     jwt.dispatch_requests = [
-      ['POST', %r{^/login$}],
-      ['POST', %r{^/signup$}]
+      ['POST', %r{^/users/login$}],
+      ['POST', %r{^/users$}]
     ]
     jwt.revocation_requests = [
-      ['DELETE', %r{^/logout$}]
+      ['DELETE', %r{^/users/logout$}]
     ]
     jwt.expiration_time = 30.days.to_i
   end

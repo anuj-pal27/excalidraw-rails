@@ -9,7 +9,7 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "concurrently -n rails,vite -c blue,green \"bundle exec rails server\" \"npm run dev --prefix frontend\""
+    "start": "concurrently -n rails,vite -c blue,green \"bundle exec rails server\" \"npm run dev --prefix excalidraw-frontend\""
   },
   "keywords": [],
   "author": "",
