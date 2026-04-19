@@ -1,0 +1,3 @@
+[submodule "excalidraw-frontend"]
+	path = excalidraw-frontend
+	url = https://github.com/anuj-pal27/excalidraw-frontend.git
