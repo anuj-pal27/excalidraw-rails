@@ -68,7 +68,7 @@ end
 gem "pg"
 gem "dotenv-rails"
 gem "devise"
-gem "bcrypt", "~> 3.1.7"    
+gem "bcrypt", "~> 3.1.22"    
 
 gem 'devise-jwt'
 gem 'jsonapi-serializer'
